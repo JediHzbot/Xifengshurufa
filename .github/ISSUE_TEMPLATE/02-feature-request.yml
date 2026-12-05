@@ -1,0 +1,20 @@
+name: "💡 功能许愿 / 体验吐槽 (Feature Request & UX Feedback)"
+description: "觉得哪里不好用、太繁琐，或希望下一版加什么新功能 / Suggest improvements or new features"
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "你的每一条吐槽都会帮助我们把息烽做得更顺手！ / Every suggestion helps make XifengIME simpler and better!"
+  - type: textarea
+    id: pain_point
+    attributes:
+      label: "你觉得现在哪里用着别扭，或者缺什么功能？ / What feels clunky or missing?"
+      placeholder: "例如：希望右键直接切简繁、希望切换设置再简单一点……"
+    validations:
+      required: true
+  - type: textarea
+    id: ideal
+    attributes:
+      label: "你心目中最好用的样子是什么？（选填）/ What would the ideal experience look like?"
+      placeholder: "怎么顺手怎么描述就行"

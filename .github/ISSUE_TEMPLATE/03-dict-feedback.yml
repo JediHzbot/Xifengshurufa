@@ -1,0 +1,22 @@
+name: "📚 词库缺词 / 搜狗词库导入反馈 (Dictionary Feedback)"
+description: "常用词打不出来、排序靠后，或搜狗 .scel / .txt 导入异常 / Report missing words or dictionary import issues"
+title: "[词库] "
+labels: ["dictionary"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: "问题类型 / Category"
+      options:
+        - "自带词库缺词或排序不好 / Missing words or ranking issue"
+        - "搜狗细胞词库 (.scel) 导入异常 / Sogou .scel import issue"
+        - "个人词库 (.txt) 导入异常 / Personal .txt import issue"
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: "具体拼音与期望词语（或导入问题描述）/ Pinyin, expected words, or import details"
+      placeholder: "例如：敲 xxx 希望第一页能直接出「某词」；或者导入某某词库时提示……"
+    validations:
+      required: true

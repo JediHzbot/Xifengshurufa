@@ -1,0 +1,43 @@
+name: "🐛 报错 / 卡死 / 异常反馈 (Bug Report)"
+description: "安装失败、打不出字、切换异常、图标异常或界面报错 / Report installation, typing, switching, or UI bugs"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "感谢反馈！填得越直白越好，也欢迎直接贴截图。 / Thanks for reporting! Feel free to attach screenshots."
+  - type: dropdown
+    id: os
+    attributes:
+      label: "电脑系统 / Operating System"
+      options:
+        - "Windows 11"
+        - "Windows 10"
+        - "其他 / Other"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "息烽输入法版本 / XifengIME Version"
+      placeholder: "例如：v0.1.1"
+      value: "v0.1.1"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "发生了什么问题？ / What happened?"
+      placeholder: "例如：在记事本敲某个拼音没出字，或者按某个快捷键切不回去……"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "怎么操作会触发？（选填）/ Steps to reproduce (Optional)"
+      placeholder: "1. 先点开……\n2. 再操作……\n3. 出现的问题是……"
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: "截图或报错信息（选填）/ Screenshots or logs (Optional)"
+      placeholder: "可直接把截图拖进这里"
