@@ -20,8 +20,8 @@ body:
     id: version
     attributes:
       label: "息烽输入法版本 / XifengIME Version"
-      placeholder: "例如：v0.1.1"
-      value: "v0.1.1"
+      placeholder: "例如：v0.2.0"
+      value: "v0.2.0"
     validations:
       required: true
   - type: textarea

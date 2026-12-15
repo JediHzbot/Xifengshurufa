@@ -4,15 +4,15 @@
 
 **100% Offline · Zero Ads & Popups · Zero Telemetry · One-Click Sogou Dictionary Import**
 
-[简体中文](README.md) | [English](README.en.md)
+[简体中文](README.md) | [English](README.en.md) | [Changelog](CHANGELOG.md)
 
-[![Public Beta](https://img.shields.io/badge/Public%20Beta-v0.1.1-f97316?style=for-the-badge)](https://github.com/JediHzbot/Xifengshurufa/releases/latest)
+[![Public Beta](https://img.shields.io/badge/Public%20Beta-v0.2.0-f97316?style=for-the-badge)](https://github.com/JediHzbot/Xifengshurufa/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-2563eb?style=for-the-badge)](#system-requirements--installation)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Offline-16a34a?style=for-the-badge)](#why-xifengime)
 
 <br/>
 
-👉 **[Download v0.1.1 Offline Installer (~46.6 MB)](https://github.com/JediHzbot/Xifengshurufa/releases/latest)** 👈
+👉 **[Download v0.2.0 Offline Installer](https://github.com/JediHzbot/Xifengshurufa/releases/latest)** 👈
 &nbsp;&nbsp;|&nbsp;&nbsp;
 📝 **[1-Minute Feedback Form (No Login Required)](https://lcn4ijm0qo1i.feishu.cn/share/base/form/shrcnO7OX0dzrsfS7DuS72RuZFf)**
 
@@ -36,23 +36,25 @@ Mainstream commercial Chinese IMEs on Windows often come with intrusive popup ad
 
 ### 1. Clean Warm-Orange Horizontal Candidate Bar
 <img src="assets/screenshots/typing-preview.png" alt="Typing Candidate Bar Preview" width="620" />
+<br/><sub>Note: Shows the slot #5 single-emoji preview when "Show emoji while typing" is enabled (emoji is off by default so all first 5 candidates are pure Chinese characters).</sub>
 
-### 2. Graphical Settings & One-Click Sogou Dictionary Migration
-| Appearance & Live Preview | One-Click Sogou Dictionary Scanner |
+### 2. Graphical Settings & Standalone Repair Tool
+| Appearance & Live Preview (New Emoji Toggle) | Simplified Keys & Switching Controls |
 | :---: | :---: |
-| <img src="assets/screenshots/settings-appearance.jpg" alt="Appearance Settings" width="420" /> | <img src="assets/screenshots/settings-migrate.jpg" alt="Dictionary Migration" width="420" /> |
+| <img src="assets/screenshots/settings-appearance.jpg" alt="Appearance Settings" width="420" /> | <img src="assets/screenshots/settings-keys.jpg" alt="Keys and Switching Settings" width="420" /> |
 
-### 3. Standalone One-Click Repair Tool (Auto-Backup Included)
-<img src="assets/screenshots/repair-tool.jpg" alt="Standalone Repair Tool" width="680" />
+| One-Click Sogou Dictionary Scanner | Standalone One-Click Repair Tool |
+| :---: | :---: |
+| <img src="assets/screenshots/settings-migrate.jpg" alt="Dictionary Migration" width="420" /> | <img src="assets/screenshots/repair-tool.jpg" alt="Standalone Repair Tool" width="420" /> |
 
 ---
 
 ## System Requirements & Installation
 
 - **OS**: Windows 10 / Windows 11 (64-bit)
-- **Recommended Public Beta Installer**: `XifengIME-Setup.exe` (`v0.1.1` Full Offline Package)
-  - **Exact Size**: `48,814,701` bytes (~46.6 MB)
-  - **SHA-256**: `97a3d7e5ea27c127034f937c1f16181365d35aa9e64eecbfaa91ddb96664573b`
+- **Official Public Beta Installer**: `XifengIME-Setup.exe` (`v0.2.0` Full Offline Package — includes complete IME engine, precompiled lexicon, Settings & Repair Tool)
+  - **Exact Size**: `48,963,899` bytes (`~46.70 MB`)
+  - **SHA-256**: `0f275d4d945a62bc6d765ed1e8bc198fcda872c06d9f23330381e8b2aa4c7b00`
 
 ### ⚠️ Note on Windows SmartScreen Prompt (2-Step Bypass)
 
@@ -64,12 +66,13 @@ Mainstream commercial Chinese IMEs on Windows often come with intrusive popup ad
 
 ---
 
-## Default Shortcuts (v0.1.1)
+## Default Shortcuts (v0.2.0)
 
 | Action | Shortcut | Notes |
 | :--- | :--- | :--- |
+| **Switch Input Methods (OS)** | `Ctrl + Shift` | Reliable system-level switching, one-click toggle check & fix in Settings |
 | **Toggle Chinese / English** | Left / Right `Shift` | Tap once to switch inline |
-| **Direct Switch to / from XifengIME** | `Ctrl + Shift + Space` | Press once to enter XifengIME, press again to return to your previous IME (configurable in Settings) |
+| **Optional Direct Switch to / from XifengIME** | `Ctrl + Shift + Space` | Optional backup shortcut configurable in Settings → Keys & Punctuation |
 | **Toggle Simplified / Traditional** | `Ctrl + Shift + 4` | Instant Simplified ↔ Traditional conversion |
 | **Open Schema Menu** | `F4` or ``Ctrl + ` `` | Switch options with automatic persistence |
 | **Page Up / Page Down** | `- / =` or `, / .` | Comma only pages back after paging down, never blocking normal punctuation |
@@ -85,23 +88,27 @@ We are actively collecting real-world feedback during this public beta to priori
 - **GitHub Issues (English & Chinese Welcome)**: [Report a Bug, Request a Feature, or Suggest Missing Words](https://github.com/JediHzbot/Xifengshurufa/issues/new/choose)
 - **Community Test Groups (Chinese)**:
   - **QQ Beta Group**: `1139027684` (*息烽输入法测试*)
-  - **Douyin Beta Group**: `933253575539` (*输入法内部测试群*)
+  - **Douyin Beta Group (Permanent ID)**: `933253575539` (*输入法内部测试群*; previous QR image expired and was removed—search group ID directly until a new QR image is uploaded)
 
-| Feishu Feedback QR | QQ Test Group (`1139027684`) | Douyin Test Group (`933253575539`) |
-| :---: | :---: | :---: |
-| <img src="assets/community/feishu-feedback.png" alt="Feishu Feedback QR" width="200" /> | <img src="assets/community/qq-group.jpg" alt="QQ Group QR" width="200" /> | <img src="assets/community/douyin-group.jpg" alt="Douyin Group QR" width="200" /> |
+| Feishu Feedback QR | QQ Test Group (`1139027684`) |
+| :---: | :---: |
+| <img src="assets/community/feishu-feedback.png" alt="Feishu Feedback QR" width="200" /> | <img src="assets/community/qq-group.jpg" alt="QQ Group QR" width="200" /> |
 
 ---
 
-## Known Beta Limitations & Roadmap
+## v0.2.0 Highlights & Roadmap
 
-- The current `v0.1.1` public beta focuses on Simplified Chinese Pinyin & mixed Chinese-English typing on Windows and is not yet commercially code-signed.
+- **What's New in `v0.2.0`**:
+  - **Clean Candidates by Default (Zero Unwanted Emoji)**: Emoji candidates are turned off by default so the first 5 candidates remain pure Chinese characters. When enabled in Settings, at most 1 emoji is shown (placed strictly at slot #5 when >= 4 Chinese characters exist, or immediately after the last Chinese character when fewer than 4 exist).
+  - **Mainland Chinese Word Frequency Tuning**: Boosted common everyday conversational and workplace Chinese terms while keeping full compatibility with the 60 MB lexicon and Sogou dictionary imports.
+  - **Simplified Switching Controls & Reliable `Ctrl + Shift`**: Fixed repeated `Ctrl + Shift` switching issues and redesigned Settings → Keys & Punctuation into plain-language cards with a one-click system toggle fix.
+  - **Single Taskbar Language Indicator**: Redesigned brand artwork and high-DPI status icons to eliminate duplicate blue taskbar icons while keeping the 3-item right-click menu working everywhere.
+- The current `v0.2.0` public beta is not yet commercially code-signed.
 - Upcoming priorities driven by community voting:
   - One-click **Simplified / Traditional toggle** in the taskbar right-click menu;
-  - Built-in **Shortcuts Cheat Sheet** and ultra-simplified switching controls in Settings;
-  - Smart **Emoji / Kaomoji / Symbol recommendations** in the 5th candidate slot;
+  - Built-in **Shortcuts Cheat Sheet** in Settings;
   - Optional 100% offline **next-word association (prediction)** toggle;
-  - Custom hotkey recording, taskbar icon polish, official brand visual theme, and commercial code signing before general release.
+  - Custom hotkey recording, dedicated dictionary packaging tool, official brand visual theme, and commercial code signing before general release.
 
 ---
 
