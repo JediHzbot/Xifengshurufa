@@ -2868,14 +2868,69 @@ index c9c8d4c..e5916d4 100644
  
  #ifdef WEASEL_USING_OLDER_TSF_SDK
  
+diff --git a/WeaselTSF/KeyEvent.cpp b/WeaselTSF/KeyEvent.cpp
+index 4a19a11..0c1f779 100644
+--- a/WeaselTSF/KeyEvent.cpp
++++ b/WeaselTSF/KeyEvent.cpp
+@@ -12,16 +12,19 @@ bool ConvertKeyEvent(UINT vkey,
+   // set mask
+   result.mask = ibus::NULL_MASK;
+ 
+-  if ((keyState[VK_SHIFT] & KEY_DOWN) != 0)
++  if (((keyState[VK_SHIFT] | keyState[VK_LSHIFT] | keyState[VK_RSHIFT]) &
++       KEY_DOWN) != 0)
+     result.mask |= ibus::SHIFT_MASK;
+ 
+   if ((keyState[VK_CAPITAL] & TOGGLED) != 0)
+     result.mask |= ibus::LOCK_MASK;
+ 
+-  if ((keyState[VK_CONTROL] & KEY_DOWN) != 0)
++  if (((keyState[VK_CONTROL] | keyState[VK_LCONTROL] | keyState[VK_RCONTROL]) &
++       KEY_DOWN) != 0)
+     result.mask |= ibus::CONTROL_MASK;
+ 
+-  if ((keyState[VK_MENU] & KEY_DOWN) != 0)
++  if (((keyState[VK_MENU] | keyState[VK_LMENU] | keyState[VK_RMENU]) &
++       KEY_DOWN) != 0)
+     result.mask |= ibus::ALT_MASK;
+ 
+   if (kinfo.isKeyUp)
+@@ -47,7 +50,11 @@ bool ConvertKeyEvent(UINT vkey,
+   // 清除Ctrl、Alt鍵狀態，以令ToUnicodeEx()返回字符
+   memcpy(table, keyState, sizeof(table));
+   table[VK_CONTROL] = 0;
++  table[VK_LCONTROL] = 0;
++  table[VK_RCONTROL] = 0;
+   table[VK_MENU] = 0;
++  table[VK_LMENU] = 0;
++  table[VK_RMENU] = 0;
+   int ret = ToUnicodeEx(vkey, UINT(kinfo), table, buf, buf_len, 0, NULL);
+   if (ret == 1) {
+     result.keycode = UINT(buf[0]);
+@@ -84,8 +91,12 @@ ibus::Keycode TranslateKeycode(UINT vkey, KeyInfo kinfo) {
+       else
+         return ibus::Control_L;
+     }
+-    case VK_MENU:
+-      return ibus::Alt_L;
++    case VK_MENU: {
++      if (kinfo.isExtended == 1)
++        return ibus::Alt_R;
++      else
++        return ibus::Alt_L;
++    }
+     case VK_PAUSE:
+       return ibus::Pause;
+     case VK_CAPITAL:
 diff --git a/WeaselTSF/KeyEventSink.cpp b/WeaselTSF/KeyEventSink.cpp
-index 62e53e2..aa1c327 100644
+index 62e53e2..2b1a42f 100644
 --- a/WeaselTSF/KeyEventSink.cpp
 +++ b/WeaselTSF/KeyEventSink.cpp
-@@ -8,7 +8,60 @@ static weasel::KeyEvent prevKeyEvent;
+@@ -8,18 +8,109 @@ static weasel::KeyEvent prevKeyEvent;
  static BOOL prevfEaten = FALSE;
  static int keyCountToSimulate = 0;
  
+-void WeaselTSF::_ProcessKeyEvent(WPARAM wParam, LPARAM lParam, BOOL* pfEaten) {
 +static bool IsPureModifierKey(WPARAM wParam) {
 +  return wParam == VK_SHIFT || wParam == VK_LSHIFT || wParam == VK_RSHIFT ||
 +         wParam == VK_CONTROL || wParam == VK_LCONTROL || wParam == VK_RCONTROL ||
@@ -2891,40 +2946,78 @@ index 62e53e2..aa1c327 100644
 +         wParam == VK_MENU || wParam == VK_LMENU || wParam == VK_RMENU;
 +}
 +
++static bool IsKeyDownNow(int vk) {
++  return (GetKeyState(vk) & 0x8000) != 0;
++}
++
 +static bool IsCtrlOrAltDownNow() {
-+  return ((GetKeyState(VK_CONTROL) & 0x8000) != 0) ||
-+         ((GetKeyState(VK_MENU) & 0x8000) != 0);
++  return IsKeyDownNow(VK_CONTROL) || IsKeyDownNow(VK_LCONTROL) ||
++         IsKeyDownNow(VK_RCONTROL) || IsKeyDownNow(VK_MENU) ||
++         IsKeyDownNow(VK_LMENU) || IsKeyDownNow(VK_RMENU);
 +}
 +
 +static bool IsShiftDownNow() {
-+  return (GetKeyState(VK_SHIFT) & 0x8000) != 0;
++  return IsKeyDownNow(VK_SHIFT) || IsKeyDownNow(VK_LSHIFT) ||
++         IsKeyDownNow(VK_RSHIFT);
 +}
 +
- void WeaselTSF::_ProcessKeyEvent(WPARAM wParam, LPARAM lParam, BOOL* pfEaten) {
++bool WeaselTSF::_ProcessKeyEvent(WPARAM wParam,
++                                 LPARAM lParam,
++                                 BOOL* pfEaten,
++                                 bool isTestEvent) {
 +  const bool isKeyUp = ((lParam & (1LL << 31)) != 0);
 +  if (IsPureModifierKey(wParam)) {
++    const bool isShiftKey = IsShiftModifierKey(wParam);
++    const bool isCtrlOrAltKey = IsCtrlOrAltModifierKey(wParam);
 +    if (!isKeyUp) {
 +      const bool comboPressed =
 +          (IsCtrlOrAltDownNow() && IsShiftDownNow()) ||
-+          (IsShiftModifierKey(wParam) && IsCtrlOrAltDownNow()) ||
-+          (IsCtrlOrAltModifierKey(wParam) && IsShiftDownNow());
++          (isShiftKey && IsCtrlOrAltDownNow()) ||
++          (isCtrlOrAltKey && IsShiftDownNow());
 +      if (comboPressed) {
 +        _fModifierComboSeen = true;
 +        *pfEaten = FALSE;
-+        return;
++        return true;
 +      }
 +      // 新的单修饰键按下（未配合另一类修饰键）：复位上一次组合标志，恢复单按 Shift 切中英
 +      _fModifierComboSeen = false;
 +    } else {
-+      const bool isShiftUp = IsShiftModifierKey(wParam);
++      const bool isShiftUp = isShiftKey;
 +      const bool shiftUpInCombo =
 +          isShiftUp && (_fModifierComboSeen || IsCtrlOrAltDownNow());
-+      if (!IsCtrlOrAltDownNow() && (isShiftUp || !IsShiftDownNow())) {
++      const bool ctrlOrAltUpInCombo =
++          isCtrlOrAltKey && (_fModifierComboSeen || IsShiftDownNow());
++      if ((isShiftUp && IsCtrlOrAltDownNow()) ||
++          (isCtrlOrAltKey && IsShiftDownNow())) {
++        _fModifierComboSeen = true;
++      }
++      // 仅在 isShiftUp 的正式 OnKeyUp 阶段且组合中全部修饰键均已抬起时安全复位 _fModifierComboSeen，
++      // 防止 OnTestKeyUp 或同时松手时 Ctrl/Alt 回调先到提前清零，导致紧随其后的 Shift 抬起穿透进服务端
++      if (!isTestEvent && isShiftUp && !IsCtrlOrAltDownNow() && !IsShiftDownNow()) {
 +        _fModifierComboSeen = false;
 +      }
 +      if (shiftUpInCombo) {
 +        *pfEaten = FALSE;
-+        return;
++        return true;
++      }
++      // 对组合期间的 Ctrl/Alt 抬起，若服务端已连接则透传闭合其按下态（不切中英），
++      // 避免后续单按 Shift 首击失灵，且在放行时跳过不必要的 _UpdateComposition(pContext)
++      if (ctrlOrAltUpInCombo) {
++        if ((_isToOpenClose && !_IsKeyboardOpen()) || _IsKeyboardDisabled() ||
++            !m_client.Echo()) {
++          *pfEaten = FALSE;
++          return true;
++        }
++        weasel::KeyEvent ke;
++        GetKeyboardState(_lpbKeyState);
++        if (ConvertKeyEvent(static_cast<UINT>(wParam), lParam, _lpbKeyState, ke)) {
++          *pfEaten = (BOOL)m_client.ProcessKeyEvent(ke);
++          prevfEaten = *pfEaten;
++          prevKeyEvent = ke;
++        } else {
++          *pfEaten = FALSE;
++        }
++        return !(*pfEaten);
 +      }
 +    }
 +  } else if (!isKeyUp && !IsCtrlOrAltDownNow() && !IsShiftDownNow()) {
@@ -2933,7 +3026,24 @@ index 62e53e2..aa1c327 100644
    // when _IsKeyboardDisabled don't eat the key,
    // when keyboard closable and keyboard closed, don't eat the key
    if ((_isToOpenClose && !_IsKeyboardOpen()) || _IsKeyboardDisabled()) {
-@@ -63,6 +116,9 @@ void WeaselTSF::_ProcessKeyEvent(WPARAM wParam, LPARAM lParam, BOOL* pfEaten) {
+     *pfEaten = FALSE;
+-    return;
++    return false;
+   }
+ 
+   // if server connection is Not OK, don't eat it.
+   if (!_EnsureServerConnected()) {
+     *pfEaten = FALSE;
+-    return;
++    return false;
+   }
+   weasel::KeyEvent ke;
+   GetKeyboardState(_lpbKeyState);
+@@ -60,9 +151,13 @@ void WeaselTSF::_ProcessKeyEvent(WPARAM wParam, LPARAM lParam, BOOL* pfEaten) {
+     prevfEaten = *pfEaten;
+     prevKeyEvent = ke;
+   }
++  return false;
  }
  
  STDAPI WeaselTSF::OnSetFocus(BOOL fForeground) {
@@ -2943,12 +3053,15 @@ index 62e53e2..aa1c327 100644
    if (fForeground)
      m_client.FocusIn();
    else {
-@@ -93,9 +149,12 @@ STDAPI WeaselTSF::OnTestKeyDown(ITfContext* pContext,
+@@ -92,10 +187,14 @@ STDAPI WeaselTSF::OnTestKeyDown(ITfContext* pContext,
+     *pfEaten = TRUE;
      return S_OK;
    }
-   _ProcessKeyEvent(wParam, lParam, pfEaten);
+-  _ProcessKeyEvent(wParam, lParam, pfEaten);
 -  _UpdateComposition(pContext);
-+  if (*pfEaten || _status.composing)
++  const bool skipCompositionUpdate =
++      _ProcessKeyEvent(wParam, lParam, pfEaten, true);
++  if (!skipCompositionUpdate && (*pfEaten || _status.composing))
 +    _UpdateComposition(pContext);
    if (*pfEaten)
      _fTestKeyDownPending = TRUE;
@@ -2957,22 +3070,28 @@ index 62e53e2..aa1c327 100644
    return S_OK;
  }
  
-@@ -109,7 +168,8 @@ STDAPI WeaselTSF::OnKeyDown(ITfContext* pContext,
+@@ -108,8 +207,10 @@ STDAPI WeaselTSF::OnKeyDown(ITfContext* pContext,
+     _fTestKeyDownPending = FALSE;
      *pfEaten = TRUE;
    } else {
-     _ProcessKeyEvent(wParam, lParam, pfEaten);
+-    _ProcessKeyEvent(wParam, lParam, pfEaten);
 -    _UpdateComposition(pContext);
-+    if (*pfEaten || _status.composing)
++    const bool skipCompositionUpdate =
++        _ProcessKeyEvent(wParam, lParam, pfEaten, false);
++    if (!skipCompositionUpdate && (*pfEaten || _status.composing))
 +      _UpdateComposition(pContext);
    }
    return S_OK;
  }
-@@ -124,9 +184,12 @@ STDAPI WeaselTSF::OnTestKeyUp(ITfContext* pContext,
+@@ -123,10 +224,14 @@ STDAPI WeaselTSF::OnTestKeyUp(ITfContext* pContext,
+     *pfEaten = TRUE;
      return S_OK;
    }
-   _ProcessKeyEvent(wParam, lParam, pfEaten);
+-  _ProcessKeyEvent(wParam, lParam, pfEaten);
 -  _UpdateComposition(pContext);
-+  if (*pfEaten || _status.composing)
++  const bool skipCompositionUpdate =
++      _ProcessKeyEvent(wParam, lParam, pfEaten, true);
++  if (!skipCompositionUpdate && (*pfEaten || _status.composing))
 +    _UpdateComposition(pContext);
    if (*pfEaten)
      _fTestKeyUpPending = TRUE;
@@ -2981,12 +3100,15 @@ index 62e53e2..aa1c327 100644
    return S_OK;
  }
  
-@@ -140,7 +203,7 @@ STDAPI WeaselTSF::OnKeyUp(ITfContext* pContext,
+@@ -139,8 +244,9 @@ STDAPI WeaselTSF::OnKeyUp(ITfContext* pContext,
+     _fTestKeyUpPending = FALSE;
      *pfEaten = TRUE;
    } else {
-     _ProcessKeyEvent(wParam, lParam, pfEaten);
+-    _ProcessKeyEvent(wParam, lParam, pfEaten);
 -    if (!_async_edit)
-+    if (!_async_edit && (*pfEaten || _status.composing))
++    const bool skipCompositionUpdate =
++        _ProcessKeyEvent(wParam, lParam, pfEaten, false);
++    if (!skipCompositionUpdate && !_async_edit && (*pfEaten || _status.composing))
        _UpdateComposition(pContext);
    }
    return S_OK;
@@ -3206,8 +3328,22 @@ index 62e50bc..9904731 100644
            hKL = (HKL)id;
        }
        RegCloseKey(hSubKey);
+diff --git a/WeaselTSF/ThreadMgrEventSink.cpp b/WeaselTSF/ThreadMgrEventSink.cpp
+index ebd1541..34569b6 100644
+--- a/WeaselTSF/ThreadMgrEventSink.cpp
++++ b/WeaselTSF/ThreadMgrEventSink.cpp
+@@ -11,6 +11,9 @@ STDAPI WeaselTSF::OnUninitDocumentMgr(ITfDocumentMgr* pDocMgr) {
+ 
+ STDAPI WeaselTSF::OnSetFocus(ITfDocumentMgr* pDocMgrFocus,
+                              ITfDocumentMgr* pDocMgrPrevFocus) {
++  _fTestKeyDownPending = FALSE;
++  _fTestKeyUpPending = FALSE;
++  _fModifierComboSeen = false;
+   _InitTextEditSink(pDocMgrFocus);
+ 
+   com_ptr<ITfDocumentMgr> pCandidateListDocumentMgr;
 diff --git a/WeaselTSF/WeaselTSF.cpp b/WeaselTSF/WeaselTSF.cpp
-index 590d3b8..e943609 100644
+index 590d3b8..910270e 100644
 --- a/WeaselTSF/WeaselTSF.cpp
 +++ b/WeaselTSF/WeaselTSF.cpp
 @@ -26,8 +26,10 @@ WeaselTSF::WeaselTSF() {
@@ -3273,7 +3409,7 @@ index 590d3b8..e943609 100644
    _AbortComposition();
    return S_OK;
  }
-@@ -197,17 +211,49 @@ BOOL WeaselTSF::_InitThreadFocusSink() {
+@@ -197,17 +211,50 @@ BOOL WeaselTSF::_InitThreadFocusSink() {
    return TRUE;
  }
  void WeaselTSF::_UninitThreadFocusSink() {
@@ -3316,15 +3452,24 @@ index 590d3b8..e943609 100644
 +  _fTestKeyUpPending = FALSE;
 +  _fModifierComboSeen = false;
    if (!IsEqualCLSID(clsid, c_clsidTextService)) {
-+    // 收到非息烽 CLSID 的激活通知时，表明用户已切往其他输入法，立即销毁候选窗并隐藏息烽语言栏
++    // 收到非息烽 CLSID 的激活通知时，表明用户已切往其他输入法，立即中止残留组词、销毁候选窗并隐藏息烽语言栏
 +    if (isActivated) {
++      _AbortComposition();
 +      _DeleteCandidateList();
 +      _ShowLanguageBar(FALSE);
 +    }
      return S_OK;
    }
  
-@@ -239,12 +285,12 @@ bool WeaselTSF::_EnsureServerConnected() {
+@@ -215,6 +262,7 @@ STDMETHODIMP WeaselTSF::OnActivated(REFCLSID clsid,
+     _ShowLanguageBar(TRUE);
+     _UpdateLanguageBar(_status);
+   } else {
++    _AbortComposition();
+     _DeleteCandidateList();
+     _ShowLanguageBar(FALSE);
+   }
+@@ -239,12 +287,12 @@ bool WeaselTSF::_EnsureServerConnected() {
      _Reconnect();
      retry++;
      if (retry >= 6) {
@@ -3341,7 +3486,7 @@ index 590d3b8..e943609 100644
            std::this_thread::sleep_for(std::chrono::milliseconds(500));
            _Reconnect();
 diff --git a/WeaselTSF/WeaselTSF.h b/WeaselTSF/WeaselTSF.h
-index 696d3cc..3eecf8c 100644
+index 696d3cc..e306096 100644
 --- a/WeaselTSF/WeaselTSF.h
 +++ b/WeaselTSF/WeaselTSF.h
 @@ -123,9 +123,12 @@ class WeaselTSF : public ITfTextInputProcessorEx,
@@ -3357,7 +3502,7 @@ index 696d3cc..3eecf8c 100644
  
    /* IPC */
    bool _EnsureServerConnected();
-@@ -164,6 +167,10 @@ class WeaselTSF : public ITfTextInputProcessorEx,
+@@ -164,19 +167,22 @@ class WeaselTSF : public ITfTextInputProcessorEx,
    BOOL _InitThreadFocusSink();
    void _UninitThreadFocusSink();
    DWORD _dwThreadFocusSinkCookie;
@@ -3368,7 +3513,13 @@ index 696d3cc..3eecf8c 100644
  
    BOOL _InitTextEditSink(com_ptr<ITfDocumentMgr> pDocMgr);
  
-@@ -176,7 +183,6 @@ class WeaselTSF : public ITfTextInputProcessorEx,
+   BOOL _InitKeyEventSink();
+   void _UninitKeyEventSink();
+-  void _ProcessKeyEvent(WPARAM wParam, LPARAM lParam, BOOL* pfEaten);
++  bool _ProcessKeyEvent(WPARAM wParam, LPARAM lParam, BOOL* pfEaten, bool isTestEvent = false);
+ 
+   BOOL _InitPreservedKey();
+   void _UninitPreservedKey();
  
    BOOL _InitLanguageBar();
    void _UninitLanguageBar();

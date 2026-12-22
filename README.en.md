@@ -6,13 +6,13 @@
 
 [简体中文](README.md) | [English](README.en.md) | [Changelog](CHANGELOG.md)
 
-[![Public Beta](https://img.shields.io/badge/Public%20Beta-v0.2.0-f97316?style=for-the-badge)](https://github.com/JediHzbot/Xifengshurufa/releases/latest)
+[![Public Beta](https://img.shields.io/badge/Public%20Beta-v0.2.1-f97316?style=for-the-badge)](https://github.com/JediHzbot/Xifengshurufa/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-2563eb?style=for-the-badge)](#system-requirements--installation)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Offline-16a34a?style=for-the-badge)](#why-xifengime)
 
 <br/>
 
-👉 **[Download v0.2.0 Offline Installer](https://github.com/JediHzbot/Xifengshurufa/releases/latest)** 👈
+👉 **[Download v0.2.1 Offline Installer](https://github.com/JediHzbot/Xifengshurufa/releases/latest)** 👈
 &nbsp;&nbsp;|&nbsp;&nbsp;
 📝 **[1-Minute Feedback Form (No Login Required)](https://lcn4ijm0qo1i.feishu.cn/share/base/form/shrcnO7OX0dzrsfS7DuS72RuZFf)**
 
@@ -52,9 +52,9 @@ Mainstream commercial Chinese IMEs on Windows often come with intrusive popup ad
 ## System Requirements & Installation
 
 - **OS**: Windows 10 / Windows 11 (64-bit)
-- **Official Public Beta Installer**: `XifengIME-Setup.exe` (`v0.2.0` Full Offline Package — includes complete IME engine, precompiled lexicon, Settings & Repair Tool)
-  - **Exact Size**: `48,963,899` bytes (`~46.70 MB`)
-  - **SHA-256**: `0f275d4d945a62bc6d765ed1e8bc198fcda872c06d9f23330381e8b2aa4c7b00`
+- **Official Public Beta Installer**: `XifengIME-Setup.exe` (`v0.2.1` Full Offline Package — includes complete IME engine, precompiled lexicon, Settings & Repair Tool)
+  - **Exact Size**: `48,994,069` bytes (`~46.72 MB`)
+  - **SHA-256**: `9e5a6f8c9245c58e62a4f5b40abd6628e6405d2706cdd3d116a7e405783997ff`
 
 ### ⚠️ Note on Windows SmartScreen Prompt (2-Step Bypass)
 
@@ -66,7 +66,7 @@ Mainstream commercial Chinese IMEs on Windows often come with intrusive popup ad
 
 ---
 
-## Default Shortcuts (v0.2.0)
+## Default Shortcuts (v0.2.1)
 
 | Action | Shortcut | Notes |
 | :--- | :--- | :--- |
@@ -96,14 +96,15 @@ We are actively collecting real-world feedback during this public beta to priori
 
 ---
 
-## v0.2.0 Highlights & Roadmap
+## v0.2.1 Highlights & Roadmap
 
-- **What's New in `v0.2.0`**:
-  - **Clean Candidates by Default (Zero Unwanted Emoji)**: Emoji candidates are turned off by default so the first 5 candidates remain pure Chinese characters. When enabled in Settings, at most 1 emoji is shown (placed strictly at slot #5 when >= 4 Chinese characters exist, or immediately after the last Chinese character when fewer than 4 exist).
-  - **Mainland Chinese Word Frequency Tuning**: Boosted common everyday conversational and workplace Chinese terms while keeping full compatibility with the 60 MB lexicon and Sogou dictionary imports.
-  - **Simplified Switching Controls & Reliable `Ctrl + Shift`**: Fixed repeated `Ctrl + Shift` switching issues and redesigned Settings → Keys & Punctuation into plain-language cards with a one-click system toggle fix.
-  - **Single Taskbar Language Indicator**: Redesigned brand artwork and high-DPI status icons to eliminate duplicate blue taskbar icons while keeping the 3-item right-click menu working everywhere.
-- The current `v0.2.0` public beta is not yet commercially code-signed.
+- **What's New in `v0.2.1`**:
+  - **Hardened `Ctrl + Shift` Switching**: Full left/right modifier key detection, elimination of release-timing races with single `Shift` inline toggling, and clean state resets on focus/IME transitions without low-level global keyboard hooks.
+  - **Common Key Names & Frequent English Words in Chinese Mode**: Typing key names (`shift`, `tab`, `alt`, `ctrl`, `enter`, `esc`, `caps`, `space`, `delete`, `home`, `end`, etc.) and common technical/office words (`ppt`, `pdf`, `json`, `yaml`, `url`, `sql`, `ok`, `app`, `bug`, `git`, etc.) directly ranks them in the top 5 candidates without degrading two-letter Chinese Pinyin initialisms or Mainland Chinese word rankings.
+  - **Broader Sogou Dictionary Discovery & Legacy Metadata Parsing**: Automatically discovers more custom Sogou install paths and user data locations (`.scel`, `Phrases.ini`, and valid exported `.txt` dictionaries while safely skipping backup folders), and reads names/categories/descriptions from legacy `.scel` dictionary headers.
+  - **Version Label in Settings**: Displays the current version (e.g. `v0.2.1`) clearly in the Settings footer.
+  - **Includes all `v0.2.0` upgrades**: Emoji candidates disabled by default (slot #5 max 1 when enabled), Mainland Chinese word frequency tuning, simplified switching UI, and a single crisp taskbar indicator.
+- The current `v0.2.1` public beta is not yet commercially code-signed.
 - Upcoming priorities driven by community voting:
   - One-click **Simplified / Traditional toggle** in the taskbar right-click menu;
   - Built-in **Shortcuts Cheat Sheet** in Settings;

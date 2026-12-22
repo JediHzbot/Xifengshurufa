@@ -19,7 +19,7 @@
 - 本项目公开测试版免费向个人用户提供下载与使用；未经书面许可，禁止对官方安装包进行二次篡改、捆绑推广软件或冒名转售。
 
 ### 4. 免责声明
-- 本软件当前处于公开测试阶段（`v0.2.0`），按“现状”免费提供给用户测试体验。建议用户在导入大型个人词库前做好重要数据留底；如使用中遇到异常，欢迎通过飞书反馈问卷或 GitHub Issues（开源平台问题与建议反馈区）及时反馈。
+- 本软件当前处于公开测试阶段（`v0.2.1`），按“现状”免费提供给用户测试体验。建议用户在导入大型个人词库前做好重要数据留底；如使用中遇到异常，欢迎通过飞书反馈问卷或 GitHub Issues（开源平台问题与建议反馈区）及时反馈。
 
 ---
 
@@ -40,4 +40,4 @@
 - Public beta installers are provided free of charge for individual testing. Tampering with, repackaging with third-party adware, or reselling official installers under the XifengIME name without written permission is strictly prohibited.
 
 ### 4. Disclaimer
-- This public beta (`v0.2.0`) is provided "AS IS" without warranty of any kind. Feedback and bug reports are warmly welcomed via our feedback form or GitHub Issues.
+- This public beta (`v0.2.1`) is provided "AS IS" without warranty of any kind. Feedback and bug reports are warmly welcomed via our feedback form or GitHub Issues.
