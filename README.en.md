@@ -6,13 +6,13 @@
 
 [简体中文](README.md) | [English](README.en.md) | [Changelog](CHANGELOG.md)
 
-[![Public Beta](https://img.shields.io/badge/Public%20Beta-v0.2.1-f97316?style=for-the-badge)](https://github.com/JediHzbot/Xifengshurufa/releases/latest)
+[![Public Beta](https://img.shields.io/badge/Public%20Beta-v0.2.1-f97316?style=for-the-badge)](https://github.com/JediHzbot/Xifengshurufa/releases/tag/v0.2.1)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-2563eb?style=for-the-badge)](#system-requirements--installation)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Offline-16a34a?style=for-the-badge)](#why-xifengime)
 
 <br/>
 
-👉 **[Download v0.2.1 Offline Installer](https://github.com/JediHzbot/Xifengshurufa/releases/latest)** 👈
+👉 **[Download v0.2.1 Offline Installer](https://github.com/JediHzbot/Xifengshurufa/releases/tag/v0.2.1)** 👈
 &nbsp;&nbsp;|&nbsp;&nbsp;
 📝 **[1-Minute Feedback Form (No Login Required)](https://lcn4ijm0qo1i.feishu.cn/share/base/form/shrcnO7OX0dzrsfS7DuS72RuZFf)**
 

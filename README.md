@@ -6,13 +6,13 @@
 
 [简体中文](README.md) | [English](README.en.md) | [完整更新记录](CHANGELOG.md)
 
-[![公测版本](https://img.shields.io/badge/公测版本-v0.2.1-f97316?style=for-the-badge)](https://github.com/JediHzbot/Xifengshurufa/releases/latest)
+[![公测版本](https://img.shields.io/badge/公测版本-v0.2.1-f97316?style=for-the-badge)](https://github.com/JediHzbot/Xifengshurufa/releases/tag/v0.2.1)
 [![系统支持](https://img.shields.io/badge/系统支持-Windows%2010%20%2F%2011-2563eb?style=for-the-badge)](#系统要求与安装说明)
 [![隐私承诺](https://img.shields.io/badge/隐私-100%25%20纯离线零上传-16a34a?style=for-the-badge)](#核心特色)
 
 <br/>
 
-👉 **[立即免费下载 v0.2.1 公测离线完整包](https://github.com/JediHzbot/Xifengshurufa/releases/latest)** 👈
+👉 **[立即免费下载 v0.2.1 公测离线完整包](https://github.com/JediHzbot/Xifengshurufa/releases/tag/v0.2.1)** 👈
 &nbsp;&nbsp;|&nbsp;&nbsp;
 📝 **[1 分钟飞书体验反馈问卷（免登录）](https://lcn4ijm0qo1i.feishu.cn/share/base/form/shrcnO7OX0dzrsfS7DuS72RuZFf)**
 
